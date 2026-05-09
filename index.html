@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Pendaftaran Mahasiswa - UNPAM</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --primary: #1e40af;
+            --secondary: #3b82f6;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --bg: #f0f4f8;
+            --text: #334155;
+            --card-bg: #ffffff;
+        }
+
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background: linear-gradient(135deg, #e0e7ff 0%, #f0f4f8 100%); 
+            color: var(--text); 
+            margin: 0; 
+            padding: 30px 15px; 
+            min-height: 100vh;
+        }
+
+        .container { max-width: 1200px; margin: auto; }
+        
+        header { 
+            background: linear-gradient(135deg, var(--primary), var(--secondary)); 
+            color: white; 
+            padding: 25px; 
+            border-radius: 16px; 
+            margin-bottom: 30px; 
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+        }
+        
+        header h1 { margin: 0; font-size: 26px; font-weight: 700; letter-spacing: 1px; }
+        header p { margin: 5px 0 0; font-size: 14px; opacity: 0.9; }
+
+        .card { 
+            background: var(--card-bg); 
+            padding: 30px; 
+            border-radius: 16px; 
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04); 
+            margin-bottom: 30px; 
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        
+        .card-title { 
+            font-weight: 700; 
+            font-size: 18px; 
+            margin-bottom: 25px; 
+            color: var(--primary); 
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card-title::before {
+            content: "";
+            display: inline-block;
+            width: 5px;
+            height: 20px;
+            background: var(--accent);
+            border-radius: 5px;
+        }
+
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px; color: #475569; }
+        
+        input, select { 
+            width: 100%; 
+            padding: 12px 15px; 
+            border: 1px solid #cbd5e1; 
+            border-radius: 10px; 
+            box-sizing: border-box; 
+            font-family: inherit;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: #f8fafc;
+        }
+        
+        input:focus, select:focus { 
+            outline: none; 
+            border-color: var(--secondary); 
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15); 
+        }
+        
+        .radio-group { display: flex; gap: 20px; padding: 10px 0; }
+        .radio-group label { display: flex; align-items: center; gap: 5px; cursor: pointer; font-size: 14px; font-weight: 400;}
+        .row-input { display: flex; gap: 15px; }
+
+        .nilai-box {
+            background: linear-gradient(135deg, #f8fafc, #f1f5f9); 
+            padding: 20px; 
+            border-radius: 12px; 
+            border: 1px dashed #cbd5e1;
+        }
+
+        .btn { 
+            padding: 12px 25px; 
+            border: none; 
+            border-radius: 10px; 
+            font-weight: 600; 
+            font-family: inherit;
+            cursor: pointer; 
+            transition: all 0.3s ease; 
+            font-size: 14px;
+        }
+        
+        .btn-primary { 
+            background: linear-gradient(135deg, var(--secondary), var(--primary)); 
+            color: white; 
+            box-shadow: 0 4px 15px rgba(30, 64, 175, 0.2);
+        }
+        
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(30, 64, 175, 0.3); }
+        
+        .btn-outline { 
+            background: white; 
+            border: 1px solid #cbd5e1; 
+            color: #64748b; 
+            margin-left: 10px;
+        }
+        
+        .btn-outline:hover { background: #f1f5f9; color: var(--text); }
+
+        /* Table Styling */
+        .table-container { 
+            overflow-x: auto; 
+            margin-top: 10px; 
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border: 1px solid #e2e8f0;
+        }
+        
+        table { width: 100%; border-collapse: collapse; font-size: 13px; background: white; min-width: 1100px; }
+        th, td { padding: 14px 15px; text-align: center; white-space: nowrap; border-bottom: 1px solid #f1f5f9; }
+        
+        th { 
+            background: #f8fafc; 
+            color: #475569; 
+            font-weight: 600; 
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+        }
+        
+        tbody tr:hover { background-color: #f8fafc; transition: 0.2s; }
+
+        .badge { padding: 6px 12px; border-radius: 20px; font-size: 11px; font-weight: 600; display: inline-block; }
+        .badge-lulus { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+        .badge-cadangan { background: #fef9c3; color: #854d0e; border: 1px solid #fef08a; }
+        .badge-gagal { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+
+        .stats-table { 
+            width: 100%; 
+            max-width: 400px; 
+            font-weight: 600; 
+            margin-left: auto; 
+            margin-top: 25px; 
+            font-size: 13px; 
+            border-collapse: separate;
+            border-spacing: 0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            border: 1px solid #e2e8f0;
+        }
+        .stats-table td { text-align: left; padding: 12px 15px; border-bottom: 1px solid #f1f5f9; background: white;}
+        .stats-table td:last-child { text-align: center; width: 80px; background: #f8fafc; color: var(--primary); font-size: 15px; font-weight: 700;}
+        .stats-table tr:last-child td { border-bottom: none; }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>SISTEM PENDAFTARAN MAHASISWA</h1>
+        <p>Universitas Pamulang - Fakultas Ilmu Komputer</p>
+    </header>
+
+    <!-- Form Section -->
+    <div class="card">
+        <div class="card-title">Form Input Pendaftaran</div>
+        <div class="form-grid">
+            <div>
+                <div class="form-group">
+                    <label>Kode Pendaftaran</label>
+                    <input type="text" id="kode" placeholder="Contoh: A2-101-9">
+                </div>
+                <div class="form-group">
+                    <label>Nama Lengkap Pendaftar</label>
+                    <input type="text" id="nama" placeholder="Masukkan nama...">
+                </div>
+                <div class="form-group">
+                    <label>Jenis Kelamin</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="jk" value="Laki-Laki"> Laki-Laki</label>
+                        <label><input type="radio" name="jk" value="Perempuan"> Perempuan</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Tempat & Tanggal Lahir</label>
+                    <div class="row-input">
+                        <input type="text" id="tempat_lahir" placeholder="Kota" style="flex:1">
+                        <input type="date" id="tgl_lahir" style="flex:1">
+                    </div>
+                </div>
+            </div>
+            <div>
+                <div class="form-group">
+                    <label>Asal Sekolah</label>
+                    <input type="text" id="asal_sekolah" placeholder="Nama sekolah asal...">
+                </div>
+                <div class="form-group">
+                    <label>Pekerjaan Orang Tua</label>
+                    <select id="pekerjaan">
+                        <option value="">== Pilih Pekerjaan ==</option>
+                        <option value="PNS">PNS</option>
+                        <option value="Pegawai Swasta">Pegawai Swasta</option>
+                        <option value="Wiraswasta">Wiraswasta</option>
+                        <option value="Lainnya">Lainnya</option>
+                    </select>
+                </div>
+                <div class="nilai-box">
+                    <label style="font-weight: 700; color: var(--primary); margin-bottom: 12px; display: block;">Input Nilai Tes</label>
+                    <div class="row-input">
+                        <input type="number" id="mat" placeholder="Matematika">
+                        <input type="number" id="ing" placeholder="Bhs Inggris">
+                        <input type="number" id="umum" placeholder="P. Umum">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style="margin-top: 25px; padding-top: 20px; border-top: 1px solid #e2e8f0;">
+            <button class="btn btn-primary" onclick="simpanData()">Simpan Data</button>
+            <button class="btn btn-outline" onclick="resetForm()">Reset Form</button>
+        </div>
+    </div>
+
+    <!-- Table Section -->
+    <div class="card">
+        <div class="card-title">Rekapitulasi Data Pendaftar</div>
+        
+        <div class="table-container">
+            <table id="dataTable">
+                <thead>
+                    <tr>
+                        <th>Kode Pendf.</th>
+                        <th>Nama Pendf.</th>
+                        <th>Tmp. Lahir</th>
+                        <th>Tgl. Lahir</th>
+                        <th>JK</th>
+                        <th>Pek. Ortu</th>
+                        <th>Tempat Tes</th>
+                        <th>Bln. tes</th>
+                        <th>MAT</th>
+                        <th>INGG</th>
+                        <th>UMUM</th>
+                        <th>N. RATA</th>
+                        <th>KETERANGAN</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Data masuk ke sini -->
+                </tbody>
+            </table>
+        </div>
+
+        <table class="stats-table">
+            <tr><td>Total Jumlah Pendaftar</td><td id="tot_pendaftar">0</td></tr>
+            <tr><td>Total Peserta Lulus</td><td id="tot_lulus">0</td></tr>
+            <tr><td>Total Peserta Tidak Lulus</td><td id="tot_tidak_lulus">0</td></tr>
+        </table>
+    </div>
+</div>
+
+<script>
+    let dataPendaftar = [];
+
+    function simpanData() {
+        const kode = document.getElementById('kode').value.trim();
+        const nama = document.getElementById('nama').value.trim();
+        const jk = document.querySelector('input[name="jk"]:checked')?.value || '-';
+        const tempat = document.getElementById('tempat_lahir').value || '-';
+        const tgl = document.getElementById('tgl_lahir').value || '-';
+        const pekerjaan = document.getElementById('pekerjaan').value || '-';
+        const mat = parseFloat(document.getElementById('mat').value) || 0;
+        const ing = parseFloat(document.getElementById('ing').value) || 0;
+        const umum = parseFloat(document.getElementById('umum').value) || 0;
+
+        if(!kode || !nama) {
+            alert("Kode dan Nama Pendaftaran wajib diisi!");
+            return;
+        }
+
+        const hurufAwal = kode.charAt(0).toUpperCase();
+        let tempatTes = (hurufAwal === 'A') ? "Gedung A" : (hurufAwal === 'B') ? "Gedung B" : (hurufAwal === 'V') ? "Viktor" : "-";
+        const blnTes = kode.slice(-1);
+
+        const rata = (mat + ing + umum) / 3;
+        let keterangan = (rata >= 70) ? "Lulus" : (rata >= 60) ? "Cadangan" : "Tidak Lulus";
+        let badgeClass = (keterangan === "Lulus") ? "badge-lulus" : (keterangan === "Cadangan") ? "badge-cadangan" : "badge-gagal";
+
+        dataPendaftar.push({
+            kode, nama, tempat, tgl, jk, pekerjaan, tempatTes, blnTes, 
+            mat, ing, umum, rata: rata.toFixed(2), keterangan, badgeClass
+        });
+
+        renderTabel();
+        resetForm();
+    }
+
+    function renderTabel() {
+        const tbody = document.querySelector('#dataTable tbody');
+        tbody.innerHTML = '';
+
+        let lulus = 0, gagal = 0;
+
+        dataPendaftar.forEach(data => {
+            if (data.keterangan === 'Lulus') lulus++;
+            if (data.keterangan === 'Tidak Lulus') gagal++;
+
+            tbody.innerHTML += `
+                <tr>
+                    <td style="font-weight:600; color:var(--primary)">${data.kode}</td>
+                    <td style="font-weight:500;">${data.nama}</td>
+                    <td>${data.tempat}</td>
+                    <td>${data.tgl}</td>
+                    <td>${data.jk}</td>
+                    <td>${data.pekerjaan}</td>
+                    <td>${data.tempatTes}</td>
+                    <td>${data.blnTes}</td>
+                    <td>${data.mat}</td>
+                    <td>${data.ing}</td>
+                    <td>${data.umum}</td>
+                    <td style="font-weight:700;">${data.rata}</td>
+                    <td><span class="badge ${data.badgeClass}">${data.keterangan}</span></td>
+                </tr>
+            `;
+        });
+
+        document.getElementById('tot_pendaftar').innerText = dataPendaftar.length;
+        document.getElementById('tot_lulus').innerText = lulus;
+        document.getElementById('tot_tidak_lulus').innerText = gagal;
+    }
+
+    function resetForm() {
+        document.getElementById('kode').value = '';
+        document.getElementById('nama').value = '';
+        document.getElementById('tempat_lahir').value = '';
+        document.getElementById('tgl_lahir').value = '';
+        document.getElementById('asal_sekolah').value = '';
+        document.getElementById('pekerjaan').value = '';
+        document.getElementById('mat').value = '';
+        document.getElementById('ing').value = '';
+        document.getElementById('umum').value = '';
+        const radio = document.querySelector('input[name="jk"]:checked');
+        if(radio) radio.checked = false;
+    }
+</script>
+</body>
+</html>
